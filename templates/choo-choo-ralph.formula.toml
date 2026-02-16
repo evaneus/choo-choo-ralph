@@ -14,7 +14,7 @@ You coordinate child steps for this task.
 
 ## Execution Loop
 
-1. **Find ready steps**: `bd ready --parent <your-id>`
+1. **Find ready steps**: `bd ready --mol <your-id>`
 2. **For each ready step**, route by assignee prefix:
    - `ralph-subagent-*`: Spawn a Task agent with the step's description (from `bd show <step-id>`)
    - `ralph-inline-*`: Execute the step yourself following its description
@@ -23,7 +23,7 @@ You coordinate child steps for this task.
 5. **Repeat** until no more steps
 
 ## Commands
-- Check ready children: `bd ready --parent <your-id>`
+- Check ready children: `bd ready --mol <your-id>`
 - View step details: `bd show <step-id>`
 - Close completed step: `bd close <step-id>`
 - Add progress note: `bd comments add <step-id> "..."`

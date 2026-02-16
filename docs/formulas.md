@@ -450,7 +450,7 @@ You coordinate child steps for this deployment.
 
 ## Execution Loop
 
-1. **Find ready steps**: `bd ready --parent <your-id>`
+1. **Find ready steps**: `bd ready --mol <your-id>`
 2. **For each ready step**, route by assignee prefix:
    - `ralph-subagent-*`: Spawn a Task agent with the step's description
    - `ralph-inline-*`: Execute the step yourself

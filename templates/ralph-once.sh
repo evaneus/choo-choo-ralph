@@ -7,7 +7,7 @@ set -e
 echo "=== Ralph Single Iteration ==="
 
 # Check if any open work is available
-available=$(bd ready --assignee=ralph -n 100 --json 2>/dev/null | jq -r 'length')
+available=$(bd list --status=open --assignee=ralph -n 100 --json 2>/dev/null | jq -r 'length')
 
 if [ "$available" -eq 0 ]; then
   echo "No open work available."
@@ -19,7 +19,7 @@ echo ""
 
 # Run Claude interactively - let it see available work and pick one
 claude "
-Run \`bd ready --assignee=ralph -n 100 --sort=priority\` to see available tasks.
+Run \`bd list --status=open --assignee=ralph -n 100 --sort=priority\` to see available tasks.
 
 Decide which task to work on next. This should be the one YOU decide has the highest priority - not necessarily the first in the list.
 
